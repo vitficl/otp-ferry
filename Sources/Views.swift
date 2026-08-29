@@ -33,7 +33,7 @@ struct ContentView: View {
             .padding(12)
             MessageLog()
         }
-        .frame(minWidth: 1020, idealWidth: 1200, minHeight: 700, idealHeight: 840)
+        .frame(minWidth: 1020, idealWidth: 1200, minHeight: 660, idealHeight: 760)
         .onAppear { vault.applyScreenCapturePolicyNow() }
     }
 }
@@ -228,7 +228,7 @@ struct ImportView: View {
                     .font(.caption).foregroundStyle(.secondary)
                 TextEditor(text: $pasteText)
                     .font(.system(.caption, design: .monospaced))
-                    .frame(minHeight: 80)
+                    .frame(minHeight: 70, maxHeight: 130)
                     .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(.quaternary))
 
                 HStack {
@@ -247,6 +247,8 @@ struct ImportView: View {
                             .foregroundStyle(.green).font(.callout)
                     }
                 }
+
+                Spacer(minLength: 0)
             }
 
             ImportGuide()
@@ -352,7 +354,7 @@ struct AccountHeader: View {
         HStack(spacing: 8) {
             Text("Service").frame(width: 150, alignment: .leading)
             Text("Account").frame(width: 170, alignment: .leading)
-            Text("Website (Apple matches on this)").frame(width: 150, alignment: .leading)
+            Text("Website").frame(width: 150, alignment: .leading)
             Text("Live code").frame(width: 110, alignment: .leading)
             Text("Secret").frame(minWidth: 90, alignment: .leading)
             Spacer(minLength: 0)

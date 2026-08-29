@@ -210,6 +210,19 @@ check("flags Documents",
 check("allows a RAM disk",
       Exporter.syncWarning(for: URL(fileURLWithPath: "/Volumes/otpferry/x.csv")) == nil)
 
+section("Website guessing")
+check("exact issuer",            WebsiteGuess.forIssuer("GitHub"), "github.com")
+check("case insensitive",        WebsiteGuess.forIssuer("google"), "google.com")
+check("long substring still hits", WebsiteGuess.forIssuer("GitHub Enterprise"), "github.com")
+// Regression: a one-letter key made every issuer containing an "x" resolve to x.com.
+check("no hit from a one-letter key", WebsiteGuess.forIssuer("Example Corp"), "")
+check("no hit for Prefixed",     WebsiteGuess.forIssuer("Prefixed"), "")
+check("short key does not match inside a word", WebsiteGuess.forIssuer("Lawson"), "")
+check("short key still matches exactly", WebsiteGuess.forIssuer("aws"), "aws.amazon.com")
+check("bare domain passes through", WebsiteGuess.forIssuer("my.service.io"), "my.service.io")
+check("unknown issuer yields nothing", WebsiteGuess.forIssuer("Totally Unknown"), "")
+check("empty in, empty out",     WebsiteGuess.forIssuer(""), "")
+
 // ---------------------------------------------------------------- Bitwarden matching
 
 section("Bitwarden match scoring")

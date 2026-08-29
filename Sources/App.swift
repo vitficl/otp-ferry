@@ -20,7 +20,7 @@ struct OTPFerryApp: App {
             ContentView()
                 .environmentObject(vault)
         }
-        .defaultSize(width: 1200, height: 840)
+        .defaultSize(width: 1200, height: 760)
         .windowResizability(.contentMinSize)
         .commands {
             CommandGroup(replacing: .newItem) {}

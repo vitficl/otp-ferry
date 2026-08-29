@@ -441,3 +441,37 @@ enum OTPDecoder {
                           counter: counter, period: max(1, period))
     }
 }
+
+// MARK: - Website guessing
+
+enum WebsiteGuess {
+    private static let known: [String: String] = [
+        "google": "google.com", "github": "github.com", "gitlab": "gitlab.com",
+        "amazon": "amazon.com", "aws": "aws.amazon.com", "microsoft": "microsoft.com",
+        "dropbox": "dropbox.com", "facebook": "facebook.com", "instagram": "instagram.com",
+        "x": "x.com", "twitter": "x.com", "reddit": "reddit.com", "linkedin": "linkedin.com",
+        "slack": "slack.com", "atlassian": "atlassian.com", "bitbucket": "bitbucket.org",
+        "cloudflare": "cloudflare.com", "digitalocean": "digitalocean.com",
+        "npm": "npmjs.com", "pypi": "pypi.org", "docker": "hub.docker.com",
+        "binance": "binance.com", "kraken": "kraken.com", "coinbase": "coinbase.com",
+        "paypal": "paypal.com", "protonmail": "proton.me", "proton": "proton.me",
+        "bitwarden": "bitwarden.com", "apple": "apple.com", "namecheap": "namecheap.com",
+        "heroku": "heroku.com", "stripe": "stripe.com", "zoom": "zoom.us",
+    ]
+
+    /// A plausible website for a well-known issuer, so Apple Passwords can match the entry.
+    /// Returns "" rather than guessing wildly — a wrong URL is worse than none.
+    static func forIssuer(_ issuer: String) -> String {
+        let key = issuer.lowercased().trimmingCharacters(in: .whitespaces)
+        guard !key.isEmpty else { return "" }
+
+        if let hit = known[key] { return hit }
+
+        // Substring matching only for keys long enough to be meaningful. Short keys produce
+        // absurd hits: "x" matches "Example Corp", "aws" matches "Lawson".
+        for (name, site) in known where name.count >= 4 && key.contains(name) { return site }
+
+        if key.contains("."), !key.contains(" ") { return key }
+        return ""
+    }
+}

@@ -87,7 +87,7 @@ final class Vault: ObservableObject {
                 $0.secret == a.secret && $0.issuer == a.issuer && $0.account == a.account
             }
             if isDuplicate { duplicates += 1; continue }
-            if a.website.isEmpty { a.website = Vault.guessWebsite(for: a.issuer) }
+            if a.website.isEmpty { a.website = WebsiteGuess.forIssuer(a.issuer) }
             accounts.append(a)
             added += 1
         }
@@ -188,29 +188,6 @@ final class Vault: ObservableObject {
     }
 
     // MARK: Helpers
-
-    /// A plausible website for well-known issuers, so Apple Passwords can match the entry.
-    static func guessWebsite(for issuer: String) -> String {
-        let key = issuer.lowercased().trimmingCharacters(in: .whitespaces)
-        guard !key.isEmpty else { return "" }
-        let known: [String: String] = [
-            "google": "google.com", "github": "github.com", "gitlab": "gitlab.com",
-            "amazon": "amazon.com", "aws": "aws.amazon.com", "microsoft": "microsoft.com",
-            "dropbox": "dropbox.com", "facebook": "facebook.com", "instagram": "instagram.com",
-            "x": "x.com", "twitter": "x.com", "reddit": "reddit.com", "linkedin": "linkedin.com",
-            "slack": "slack.com", "atlassian": "atlassian.com", "bitbucket": "bitbucket.org",
-            "cloudflare": "cloudflare.com", "digitalocean": "digitalocean.com",
-            "npm": "npmjs.com", "pypi": "pypi.org", "docker": "hub.docker.com",
-            "binance": "binance.com", "kraken": "kraken.com", "coinbase": "coinbase.com",
-            "paypal": "paypal.com", "protonmail": "proton.me", "proton": "proton.me",
-            "bitwarden": "bitwarden.com", "apple": "apple.com", "namecheap": "namecheap.com",
-            "heroku": "heroku.com", "stripe": "stripe.com", "zoom": "zoom.us",
-        ]
-        if let hit = known[key] { return hit }
-        for (name, site) in known where key.contains(name) { return site }
-        if key.contains(".") && !key.contains(" ") { return key }
-        return ""
-    }
 
     private func applyScreenCapturePolicy() {
         for window in NSApplication.shared.windows {
