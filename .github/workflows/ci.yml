@@ -1,0 +1,30 @@
+name: build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          swift --version
+          xcrun --show-sdk-version
+
+      - name: Test
+        run: ./test.sh
+
+      - name: Build the app bundle
+        run: ./build.sh
+
+      - name: Check the bundle is well formed
+        run: |
+          test -x "build/OTP Ferry.app/Contents/MacOS/OTPFerry"
+          test -f "build/OTP Ferry.app/Contents/Info.plist"
+          codesign --verify --strict "build/OTP Ferry.app"
