@@ -5,43 +5,36 @@
 A small native macOS app that moves your 2FA codes out of Google Authenticator and
 into **Apple Passwords** and **Bitwarden**.
 
-No dependencies, no network access, no Xcode required — just the Command Line Tools.
-Everything stays in memory unless you explicitly export.
+Decodes the export QR fully offline, shows live codes so you can check they match before
+you delete anything, then hands each account over by QR scan or CSV. No dependencies, no
+network access, and nothing touches disk unless you explicitly export.
 
-## Screenshots
+![Walking through an import and a hand-off](docs/screenshots/demo.gif)
 
-**Import** — drop screenshots or photos of the export QR codes, or paste the raw URIs.
+## Install
 
-![The import tab](docs/screenshots/import.png)
+There is no binary to download — you build it from source. For a tool that handles your 2FA
+secrets that is rather the point: there is nothing to trust but the code in front of you.
 
-**Accounts** — live codes with countdowns, so you can check they match Google Authenticator
-before deleting anything. Service, account and website are all editable, and non-default
-parameters are flagged.
-
-![The accounts tab](docs/screenshots/accounts.png)
-
-**Hand-off** — one account at a time as a QR, scanned straight into Apple Passwords and
-Bitwarden. This merges into the login you already have, which the CSV exports cannot do.
-
-![The hand-off tab](docs/screenshots/handoff.png)
-
-All screenshots show generated test data. The accounts and secrets are the public RFC 4226
-and RFC 6238 test vectors, not real ones.
-
-## Requirements
-
-macOS 14 or later, and the Xcode **Command Line Tools** (`xcode-select --install`).
-Full Xcode is not needed. There are no package dependencies to fetch.
-
-## Build and run
+Needs macOS 14 or later and the Xcode **Command Line Tools**. Full Xcode is not required,
+and there are no packages to fetch.
 
 ```bash
-./build.sh && open "build/OTP Ferry.app"
+xcode-select --install
 ```
 
-First launch: right-click ▸ Open, since the build is ad-hoc signed rather than notarised.
+```bash
+git clone https://github.com/vitficl/otp-ferry.git
+```
 
-Verify the crypto and parsing against the RFC test vectors any time:
+```bash
+cd otp-ferry && ./build.sh && open "build/OTP Ferry.app"
+```
+
+A locally built app carries no quarantine flag, so it opens with no Gatekeeper prompt.
+
+Before trusting it with anything, check the crypto and parsing against the published RFC
+test vectors yourself:
 
 ```bash
 ./test.sh
@@ -72,6 +65,26 @@ folder, and can mount a 64 MB RAM disk so they never touch the SSD.
 **Bitwarden CLI** — detects `bw`, matches each decoded account against your existing vault
 items by name, username and URL, and patches **only** `login.totp` on the items you
 approve. No duplicates. Review every proposed write before applying.
+
+## Screenshots
+
+**Import** — drop screenshots or photos of the export QR codes, or paste the raw URIs.
+
+![The import tab](docs/screenshots/import.png)
+
+**Accounts** — live codes with countdowns, so you can check they match Google Authenticator
+before deleting anything. Service, account and website are all editable, and non-default
+parameters are flagged.
+
+![The accounts tab](docs/screenshots/accounts.png)
+
+**Hand-off** — one account at a time as a QR, scanned straight into Apple Passwords and
+Bitwarden. This merges into the login you already have, which the CSV exports cannot do.
+
+![The hand-off tab](docs/screenshots/handoff.png)
+
+All screenshots show generated test data. The accounts and secrets are the public RFC 4226
+and RFC 6238 test vectors, not real ones.
 
 ## Two things worth knowing
 
