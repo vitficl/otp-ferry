@@ -8,6 +8,26 @@ into **Apple Passwords** and **Bitwarden**.
 No dependencies, no network access, no Xcode required — just the Command Line Tools.
 Everything stays in memory unless you explicitly export.
 
+## Screenshots
+
+**Import** — drop screenshots or photos of the export QR codes, or paste the raw URIs.
+
+![The import tab](docs/screenshots/import.png)
+
+**Accounts** — live codes with countdowns, so you can check they match Google Authenticator
+before deleting anything. Service, account and website are all editable, and non-default
+parameters are flagged.
+
+![The accounts tab](docs/screenshots/accounts.png)
+
+**Hand-off** — one account at a time as a QR, scanned straight into Apple Passwords and
+Bitwarden. This merges into the login you already have, which the CSV exports cannot do.
+
+![The hand-off tab](docs/screenshots/handoff.png)
+
+All screenshots show generated test data. The accounts and secrets are the public RFC 4226
+and RFC 6238 test vectors, not real ones.
+
 ## Requirements
 
 macOS 14 or later, and the Xcode **Command Line Tools** (`xcode-select --install`).
@@ -66,7 +86,9 @@ app. The CLI tab surfaces Bitwarden's own error if it refuses the write.
 ## Security posture
 
 - Secrets live in memory only. Nothing is persisted, cached, or logged.
-- The window is excluded from screen recording by default (the QR *is* the secret).
+- The window is excluded from screen recording by default (the QR *is* the secret), so
+  screenshots and screen shares silently omit it. Turn it off in **Settings ▸ Hide window
+  from screen recording** if you need to capture the window.
 - Auto-wipe after 10 idle minutes, plus a Wipe button; seed bytes are scrubbed on release.
 - **It never asks for your Bitwarden master password.** You run `bw unlock --raw` yourself
   and paste the short-lived session key.
@@ -82,7 +104,7 @@ for your highest-value accounts, a genuinely separate store or a hardware key is
 
 ## Verified against
 
-`./test.sh` runs 119 checks against the compiled code:
+`./test.sh` runs 129 checks against the compiled code:
 
 - **RFC 4226** HOTP vectors, counters 0–9.
 - **RFC 6238** TOTP vectors for SHA1, SHA256 and SHA512 at all six reference timestamps.
